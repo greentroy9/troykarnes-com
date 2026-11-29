@@ -100,9 +100,14 @@ export default function ApplicationForm({ formspreeUrl, nextUrl, variant = "defa
           <textarea id="notes" name="notes" rows={4} />
         </div>
 
-        <button className="submit" type="submit">
-          Submit application &rarr;
-        </button>
+        <div className="actions">
+          <button className="submit" type="submit">
+            Submit application &rarr;
+          </button>
+          <a href="#book" className="tobook">
+            Pick a convenient date/time below <span aria-hidden="true">&#8628;</span>
+          </a>
+        </div>
       </form>
     );
   }
