@@ -28,3 +28,29 @@ body {
   --display: var(--font-instrument), Georgia, serif;
   --ui: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
+
+/* Field hints on the application form. The mockup's form was a dummy with no
+   hints, so these rules have no counterpart in site.css. They live here
+   because site.css is generated and would lose them on the next regeneration. */
+.d3 .fld .hint {
+  margin: -3px 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(242, 233, 220, 0.55);
+  max-width: 54ch;
+}
+
+.d3 .fld .radios + .hint {
+  margin-top: 12px;
+}
+
+.d3 .fld .hint li + li {
+  margin-top: 4px;
+}
+
+.d3 .fld .hint b {
+  font-weight: 500;
+  color: rgba(242, 233, 220, 0.78);
+}

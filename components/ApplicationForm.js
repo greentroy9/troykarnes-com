@@ -1,6 +1,26 @@
 "use client";
 
-export default function ApplicationForm({ formspreeUrl, nextUrl }) {
+// The three services, with the copy that explains them. Shared by both looks
+// so the wording cannot drift between the old design and the redesign.
+const SERVICES = [
+  {
+    value: "herosdraft",
+    title: "The Hero's Draft",
+    description: "Written with you. You author the book with my coaching.",
+  },
+  {
+    value: "ghostwriting",
+    title: "Ghostwriting",
+    description: "Written for you. I write in your voice.",
+  },
+  {
+    value: "unsure",
+    title: "Not sure yet",
+    description: "I want to discuss both.",
+  },
+];
+
+export default function ApplicationForm({ formspreeUrl, nextUrl, variant = "default" }) {
   function handleSubmit() {
     // Form still submits natively to Formspree in a new tab (target="_blank").
     // After native validation passes, scroll the current tab to the booking section.
@@ -8,6 +28,83 @@ export default function ApplicationForm({ formspreeUrl, nextUrl }) {
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  }
+
+  // The redesign's styling. Same action, method, field names, required flags
+  // and _next redirect: only the markup around them changes.
+  if (variant === "d3") {
+    return (
+      <form
+        action={formspreeUrl}
+        method="POST"
+        target="_blank"
+        onSubmit={handleSubmit}
+        className="form"
+      >
+        <input type="hidden" name="_next" value={nextUrl} />
+
+        <div className="fld">
+          <label htmlFor="name">Your name</label>
+          <input id="name" type="text" name="name" required />
+        </div>
+
+        <div className="fld">
+          <label htmlFor="email">Your email</label>
+          <input id="email" type="email" name="email" required />
+        </div>
+
+        <div className="fld">
+          <label>Which service speaks to you?</label>
+          <div className="radios">
+            {SERVICES.map((s) => (
+              <label key={s.value}>
+                <input type="radio" name="service" value={s.value} required />
+                <span>{s.title}</span>
+              </label>
+            ))}
+          </div>
+          <ul className="hint">
+            {SERVICES.map((s) => (
+              <li key={s.value}>
+                <b>{s.title}</b> {s.description}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="fld">
+          <label htmlFor="genre">Genre</label>
+          <p className="hint">
+            Memoir, business, personal development, industry, etc.
+          </p>
+          <input id="genre" type="text" name="genre" required />
+        </div>
+
+        <div className="fld">
+          <label htmlFor="topic">Topic</label>
+          <p className="hint">What is your book about?</p>
+          <textarea id="topic" name="topic" required rows={4} />
+        </div>
+
+        <div className="fld">
+          <label htmlFor="timeline">Timeline</label>
+          <p className="hint">When do you want the book out?</p>
+          <input id="timeline" type="text" name="timeline" required />
+        </div>
+
+        <div className="fld">
+          <label htmlFor="notes">Other notes</label>
+          <p className="hint">
+            Anything else I should know before our call. Optional.
+          </p>
+          <textarea id="notes" name="notes" rows={4} />
+        </div>
+
+        <button className="submit" type="submit">
+          Submit application &rarr;
+        </button>
+      </form>
+    );
   }
 
   return (
@@ -46,24 +143,15 @@ export default function ApplicationForm({ formspreeUrl, nextUrl }) {
         required
       >
         <div className="flex flex-col gap-3">
-          <RadioOption
-            name="service"
-            value="herosdraft"
-            title="The Hero's Draft"
-            description="Written with you. You author the book with my coaching."
-          />
-          <RadioOption
-            name="service"
-            value="ghostwriting"
-            title="Ghostwriting"
-            description="Written for you. I write in your voice."
-          />
-          <RadioOption
-            name="service"
-            value="unsure"
-            title="Not sure yet"
-            description="I want to discuss both."
-          />
+          {SERVICES.map((s) => (
+            <RadioOption
+              key={s.value}
+              name="service"
+              value={s.value}
+              title={s.title}
+              description={s.description}
+            />
+          ))}
         </div>
       </Field>
 
