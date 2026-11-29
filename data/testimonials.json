@@ -1,0 +1,47 @@
+[
+  {
+    "id": "regional-vp-better-version",
+    "quote": "He wants everyone he surrounds himself with to be successful and a better version of themselves.",
+    "excerpt": "",
+    "name": "",
+    "title": "Regional VP",
+    "use": "coaching",
+    "slot": "home-plate"
+  },
+  {
+    "id": "vp-sales-not-ordinary",
+    "quote": "Simply put, no advising session, lesson, or Q&A with Troy has been ordinary. He is a patient instructor with a beautifully human way of imparting relatable instruction and advice to those who work with him.",
+    "excerpt": "Simply put, no advising session, lesson, or Q&A with Troy has been ordinary.",
+    "name": "",
+    "title": "VP of Sales",
+    "use": "coaching",
+    "slot": "heros-draft-plate"
+  },
+  {
+    "id": "open-mind-set-aside-ego",
+    "quote": "If you are considering working with Troy Karnes, my best advice would be to keep an open mind and set aside your ego. One of Troy's most effective tactics is challenging inefficiencies and areas for improvement, with the goal of creating a complete understanding of problems, and the paths to their solutions, for his clients.",
+    "excerpt": "If you are considering working with Troy Karnes, my best advice would be to keep an open mind and set aside your ego.",
+    "name": "",
+    "title": "",
+    "use": "coaching",
+    "slot": "ghostwriting-set"
+  },
+  {
+    "id": "holistic-leadership",
+    "quote": "I have also embraced a more holistic and emotionally intelligent leadership style, which the entire team has responded favorably to. Working with Troy has been a wonderful personal development experience.",
+    "excerpt": "Working with Troy has been a wonderful personal development experience.",
+    "name": "",
+    "title": "",
+    "use": "coaching",
+    "slot": "ghostwriting-set"
+  },
+  {
+    "id": "fence",
+    "quote": "Get off the fence and jump into a project with Troy. His approach to solving problems is very thoughtful, collaborative and educational.",
+    "excerpt": "Get off the fence and jump into a project with Troy.",
+    "name": "",
+    "title": "",
+    "use": "coaching",
+    "slot": "ghostwriting-set"
+  }
+]

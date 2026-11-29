@@ -1,200 +1,217 @@
 import Image from "next/image";
 import Link from "next/link";
-import FeaturedPost from "@/components/FeaturedPost";
+import Site from "@/components/site/Site";
+import Strip from "@/components/site/Strip";
 import SubstackSubscribe from "@/components/SubstackSubscribe";
-import CTASection from "@/components/CTASection";
+import testimonials from "@/data/testimonials.json";
 
-// TODO Phase 3: replace with Notion fetch
-const featuredPost = {
-  title: "Placeholder: latest Substack post title",
-  excerpt:
-    "Two-sentence excerpt of the latest issue lives here. Pulled from Notion in Phase 3 so Troy can swap it without a deploy.",
-  url: "https://haltblog.substack.com/",
-};
+const plate = testimonials.find((t) => t.slot === "home-plate");
+
+const epic = [
+  {
+    letter: "E",
+    name: "Edge",
+    body: "Every great book grows from a strong positioning statement. This statement intentionally speaks to a chosen audience hungry for your ideas. We finish this phase with a sharp reader profile and an answer to “what is your book about?”",
+  },
+  {
+    letter: "P",
+    name: "Plot",
+    body: "I give the same advice to anyone starting on a book project: spend 3x more time on the table of contents than you want to. Spend the time here and the writing phase gets dramatically easier. We finish this phase with a table of contents and summaries for each chapter.",
+  },
+  {
+    letter: "I",
+    name: "Infrastructure",
+    body: "Every hour we spend building your book’s infrastructure will save you many more staring at a blank screen. When we finish this phase, you will have detailed outlines of every chapter, notes on the evidence you intend to use, and the stories you’ll use to bring the chapter to life for your reader.",
+  },
+  {
+    letter: "C",
+    name: "Compose",
+    body: "Time to type. You have all your materials prepared and your ideas honed. Now we work and put them all down on the page. With weekly access to writing sessions (Author’s Hours), developmental calls, and feedback on every chapter, you’ll have the support to stick with it and finish your Hero’s Draft.",
+  },
+];
 
 export default function Home() {
   return (
-    <>
-      {/* SECTION 1 — Hero */}
-      <section className="bg-background pt-[120px] pb-[100px] px-6">
-        <div className="max-w-7xl mx-auto grid gap-12 md:grid-cols-[3fr_2fr] items-center">
-          <div>
-            <div className="text-[11px] uppercase tracking-[2.5px] text-accent font-semibold mb-6">
-              Write Your Hero Draft
-            </div>
-            <h1 className="font-[var(--font-display)] font-bold text-[52px] leading-[1.1] mb-6">
-              Too much <span className="text-brand">wisdom</span> gets{" "}
-              <span className="text-accent">wasted</span> when your book goes
-              unwritten.
+    <Site>
+      <section className="hero">
+        <div className="bg">
+          <Image
+            src="/images/troy-adobe-wall.jpg"
+            alt="Troy Karnes against an adobe wall"
+            width={2400}
+            height={1600}
+            sizes="100vw"
+            priority
+          />
+        </div>
+        <div className="scrim"></div>
+        <div className="wrap">
+          <div className="copy">
+            <h1>
+              Your journey to a <em>Hero Draft</em> starts here.
             </h1>
-            <p className="text-[18px] text-brand mb-8">
-              Most people never finish their books. I&apos;m the guide to make
-              sure you do.
+            <p className="deck">
+              Most people start books and don&rsquo;t finish.
+              <br />
+              I&rsquo;m the guide to make sure you do.
             </p>
-            <p className="font-[var(--font-body)] text-base leading-[1.75] mb-10 max-w-xl">
-              I work with founders, executives, consultants, and experts who
-              have piles of ideas, talks, and half-drafts. Let&apos;s turn them
-              into a manuscript.
-            </p>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                href="/heros-draft"
-                className="inline-block bg-accent text-background font-medium text-[15px] px-8 py-4 hover:bg-brand transition-colors"
-              >
-                The Hero&apos;s Draft →
-              </Link>
-            </div>
-          </div>
-          <div>
-            <Image
-              src="/images/troy-mtn.jpg"
-              alt="Troy Karnes in the Colorado foothills"
-              width={1366}
-              height={1708}
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="w-full h-auto"
-              priority
-            />
+            <Link href="/heros-draft" className="cta">
+              The Hero&rsquo;s Draft &rarr;
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2 — Two Paths */}
-      <section className="bg-surface py-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center text-[11px] uppercase tracking-[2.5px] text-accent font-semibold mb-12">
-            Two Ways to Work Together
+      <Strip
+        src="/images/Road to Nowhere.jpeg"
+        alt="An open road running toward distant hills"
+        width={1546}
+        height={2286}
+        position="center 86%"
+      />
+
+      <section className="path">
+        <div className="wrap">
+          <div className="top">
+            <div className="lbl">The Method</div>
+            <h2>The EPIC Process</h2>
+            <p className="intro">
+              Move from idea to finished manuscript in four phases.
+            </p>
           </div>
-          <div className="grid gap-12 md:grid-cols-2 md:gap-0">
-            <div className="md:pr-12 md:border-r md:border-divider">
-              <h2 className="font-[var(--font-display)] font-bold text-[28px] mb-6">
-                The Hero&apos;s Draft
-              </h2>
-              <p className="font-[var(--font-body)] text-base leading-[1.75] mb-6">
+          <div className="stations">
+            {epic.map((p) => (
+              <div className="st" key={p.letter}>
+                <div className="dot">{p.letter}</div>
+                <h3>{p.name}</h3>
+                <p>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="work">
+        <div className="wrap">
+          <div className="lbl">Two ways to work together</div>
+          <div className="grid">
+            <div className="col">
+              <h2>The Hero&rsquo;s Draft</h2>
+              <p>
                 81% of people believe they have a book in them, but most never
                 write it. I help you finish your Hero Draft through my EPIC
-                process. I&apos;ll help you find your edge, plot out the idea,
-                build the infrastructure, and compose your manuscript. Write the
-                book you&apos;ve been thinking about.
+                process. Write the book you&rsquo;ve been thinking about.
               </p>
-              <Link
-                href="/heros-draft"
-                className="text-accent underline font-medium text-[15px] hover:text-brand transition-colors"
-              >
-                Learn about The Hero&apos;s Draft →
+              <Link href="/heros-draft" className="more">
+                The full process
               </Link>
             </div>
-            <div className="md:pl-12">
-              <h2 className="font-[var(--font-display)] font-bold text-[28px] mb-6">
-                Ghostwriting
-              </h2>
-              <p className="font-[var(--font-body)] text-base leading-[1.75] mb-6">
+            <div className="col">
+              <h2>Ghostwriting</h2>
+              <p>
                 Ask me about a more done-for-you service, where you provide the
                 insights and I put words to them.
               </p>
-              <Link
-                href="/ghostwriting"
-                className="text-accent underline font-medium text-[15px] hover:text-brand transition-colors"
-              >
-                Learn about ghostwriting →
+              <Link href="/ghostwriting" className="more">
+                Ask me about it
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Divider — moves from "services for you" into "Troy's own work" */}
-      <div className="bg-surface pb-16 text-center" aria-hidden="true">
-        <span className="text-accent text-3xl font-[var(--font-display)] tracking-[0.6em]">
-          ⁂
-        </span>
-      </div>
+      <section className="plate">
+        <div className="bg">
+          <Image
+            src="/images/troy-red-rocks.jpg"
+            alt="Troy Karnes in the Colorado mountains"
+            width={2000}
+            height={1333}
+            sizes="100vw"
+          />
+        </div>
+        <div className="sc"></div>
+        <div className="wrap">
+          <div className="lbl">Words from clients</div>
+          <blockquote>&ldquo;{plate.excerpt || plate.quote}&rdquo;</blockquote>
+          {(plate.name || plate.title) && (
+            <div className="attrib">
+              {[plate.name, plate.title].filter(Boolean).join(", ")}
+            </div>
+          )}
+        </div>
+      </section>
 
-      {/* SECTION 3 — The Book */}
-      <section className="bg-black text-background py-20 px-6">
-        <div className="max-w-7xl mx-auto grid gap-12 md:grid-cols-2 items-center">
+      <section className="book">
+        <div className="wrap">
           <div>
             <Image
-              src="/images/NSB%20Cover%20Mock%20Up.png"
+              src="/images/NSB Cover Mock Up.png"
               alt="No Silver Bullets by Troy Karnes, book cover on a desk with reading glasses and a notebook"
               width={1200}
               height={959}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="w-full h-auto"
+              sizes="(max-width: 900px) 100vw, 45vw"
             />
           </div>
           <div>
-            <h2 className="font-[var(--font-display)] font-bold text-[38px] leading-tight mb-6">
-              No Silver Bullets
-            </h2>
-            <p className="font-[var(--font-body)] text-[15px] leading-[1.8] text-[#cccccc] mb-4 max-w-xl">
+            <div className="lbl">The book</div>
+            <h2>No Silver Bullets</h2>
+            <p>
               The issues beneath your biggest challenges are never going away.
               So learn to manage them.
             </p>
-            <p className="font-[var(--font-body)] text-[15px] leading-[1.8] text-[#cccccc] mb-10 max-w-xl">
-              Nobody makes good decisions when they&apos;re Hungry, Angry,
+            <p>
+              Nobody makes good decisions when they&rsquo;re Hungry, Angry,
               Lonely, or Tired. Learn how to manage them from someone who fought
               rare cancer while getting sober.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="links">
               <a
                 href="https://buy.stripe.com/cNi00kgxY75zeF0cXg9k400"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-accent text-background font-medium text-[15px] px-8 py-4 hover:bg-brand transition-colors"
+                className="buy"
               >
-                Buy Directly →
+                Buy Directly &rarr;
               </a>
               <a
                 href="https://www.audible.com/pd/No-Silver-Bullets-Audiobook/B0G3BVDN83"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block border border-background text-background font-medium text-[15px] px-8 py-4 hover:bg-background hover:text-foreground transition-colors"
+                className="sub"
               >
-                Listen on Audible →
+                Audible
               </a>
-              <Link
-                href="/writing"
-                className="text-accent font-medium text-[15px] hover:text-background transition-colors"
-              >
-                Read more →
+              <Link href="/writing" className="sub">
+                Read more
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 5 — Newsletter */}
-      <section className="bg-surface py-20 px-6">
-        <div className="max-w-7xl mx-auto grid gap-16 md:grid-cols-[55fr_45fr] items-start">
+      <section className="news">
+        <div className="wrap">
           <div>
-            <div className="text-[11px] uppercase tracking-[2.5px] text-accent font-semibold mb-6">
-              From the Newsletter
-            </div>
-            <h2 className="font-[var(--font-display)] font-bold text-[34px] leading-tight mb-6">
-              Subscribe to HALT Blog
-            </h2>
-            <p className="font-[var(--font-body)] text-base leading-[1.75] mb-8 max-w-xl">
-              Honest (and sometimes embarrassing) stories and insights about
-              how to manage challenges we all face.
+            <div className="lbl">The newsletter</div>
+            <h2>HALT Blog</h2>
+            <p>
+              Honest (and sometimes embarrassing) stories and insights about how
+              to manage challenges we all face.
             </p>
-            <SubstackSubscribe className="max-w-md" />
           </div>
-          <div>
-            <FeaturedPost
-              title={featuredPost.title}
-              excerpt={featuredPost.excerpt}
-              url={featuredPost.url}
-            />
-          </div>
+          <SubstackSubscribe variant="d3" />
         </div>
       </section>
 
-      {/* SECTION 6 — Final CTA */}
-      <CTASection
-        headline="Ready to go write that book?"
-        subhead="Let's have a conversation about it."
-      />
-    </>
+      <section className="close">
+        <div className="wrap">
+          <div className="lbl">Next</div>
+          <p>Ready to go write that book?</p>
+          <p className="sub">Let&rsquo;s have a conversation about it.</p>
+          <Link href="/begin">Apply Here</Link>
+        </div>
+      </section>
+    </Site>
   );
 }

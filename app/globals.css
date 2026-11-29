@@ -19,3 +19,75 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-body);
 }
+
+/* The redesign lives inside .d3 and brings its own typefaces.
+   Nothing here reaches /journal or any page that has not been ported. */
+.d3 {
+  position: relative;
+  min-height: 100vh;
+  --display: var(--font-instrument), Georgia, serif;
+  --ui: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Field hints on the application form. The mockup's form was a dummy with no
+   hints, so these rules have no counterpart in site.css. They live here
+   because site.css is generated and would lose them on the next regeneration. */
+.d3 .fld .hint {
+  margin: -3px 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(242, 233, 220, 0.55);
+  max-width: 54ch;
+}
+
+.d3 .fld .radios + .hint {
+  margin-top: 12px;
+}
+
+.d3 .fld .hint li + li {
+  margin-top: 4px;
+}
+
+.d3 .fld .hint b {
+  font-weight: 500;
+  color: rgba(242, 233, 220, 0.78);
+}
+
+/* Submit sits beside a jump to the booking calendar, so the calendar is
+   reachable before anyone has scrolled past the form. The old design had this
+   pairing; the mockup's dummy form did not, so there is nothing in site.css
+   for it. #book also needs clearance from the fixed masthead when jumped to. */
+.d3 .form .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 8px;
+}
+
+.d3 .form .tobook {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--sand);
+  border-bottom: 1px solid var(--sand);
+  padding-bottom: 5px;
+}
+
+.d3 .form .tobook:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.d3 .form .tobook span {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+.d3 #book {
+  scroll-margin-top: 90px;
+}
