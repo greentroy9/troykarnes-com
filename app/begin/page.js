@@ -86,6 +86,17 @@ export default function Begin() {
             }}
             scrolling="no"
           />
+          {/* The embed is a third party in an iframe, so a content blocker, a
+              privacy setting or a bad connection can leave it blank with no
+              error. This link is the way out: booking never dead-ends. */}
+          <a
+            href="https://tidycal.com/troydkarnes/intro-call"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="after"
+          >
+            Open the calendar in a new tab &rarr;
+          </a>
         </div>
       </section>
     </Site>

@@ -67,6 +67,7 @@ export default function Home() {
         alt="An open road running toward distant hills"
         width={1546}
         height={2286}
+        position="center 86%"
       />
 
       <section className="path">
