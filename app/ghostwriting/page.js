@@ -7,7 +7,7 @@ import testimonials from "@/data/testimonials.json";
 export const metadata = {
   title: "Ghostwriting",
   description:
-    "Three times per year I fully ghostwrite a book for a leader. You provide the insights, I put words to them.",
+    "Three times per year I fully ghostwrite a book for a leader. Your genius, put to words.",
 };
 
 const quotes = testimonials.filter((t) => t.slot === "ghostwriting-set");
@@ -32,9 +32,7 @@ export default function Ghostwriting() {
           <div className="copy">
             <div className="lbl">Done for you</div>
             <h1>Ghostwriting</h1>
-            <p className="deck">
-              You provide the insights. I put words to them.
-            </p>
+            <p className="deck">Your genius, put to words.</p>
             <Link href="/begin" className="cta">
               Apply Here &rarr;
             </Link>
