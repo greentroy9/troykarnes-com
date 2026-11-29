@@ -19,17 +19,14 @@ export default function Home() {
       <section className="bg-background pt-[120px] pb-[100px] px-6">
         <div className="max-w-7xl mx-auto grid gap-12 md:grid-cols-[3fr_2fr] items-center">
           <div>
-            <div className="text-[11px] uppercase tracking-[2.5px] text-accent font-semibold mb-6">
-              Write Your Hero Draft
-            </div>
             <h1 className="font-[var(--font-display)] font-bold text-[52px] leading-[1.1] mb-6">
-              Too much <span className="text-brand">wisdom</span> gets{" "}
-              <span className="text-accent">wasted</span> when your book goes
-              unwritten.
+              Your journey to a{" "}
+              <span className="text-accent">Hero Draft</span> starts here.
             </h1>
             <p className="text-[18px] text-brand mb-8">
-              Most people never finish their books. I&apos;m the guide to make
-              sure you do.
+              Most people start books and don&apos;t finish.
+              <br />
+              I&apos;m the guide to make sure you do.
             </p>
             <p className="font-[var(--font-body)] text-base leading-[1.75] mb-10 max-w-xl">
               I work with founders, executives, consultants, and experts who

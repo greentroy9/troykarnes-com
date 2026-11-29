@@ -19,3 +19,12 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-body);
 }
+
+/* The redesign lives inside .d3 and brings its own typefaces.
+   Nothing here reaches /journal or any page that has not been ported. */
+.d3 {
+  position: relative;
+  min-height: 100vh;
+  --display: var(--font-instrument), Georgia, serif;
+  --ui: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
