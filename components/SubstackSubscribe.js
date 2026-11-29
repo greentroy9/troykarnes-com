@@ -1,7 +1,34 @@
-export default function SubstackSubscribe({ className = "" }) {
+// The HALT Blog signup. One component, one endpoint, two looks:
+// "default" is the original Tailwind styling used by the pages that have not
+// been redesigned yet, "d3" is the redesign's .signup styling from site.css.
+// The action, method and field name are shared, so the form keeps working
+// whichever look a page asks for.
+const ACTION = "https://haltblog.substack.com/api/v1/free?nojs=true";
+
+export default function SubstackSubscribe({ className = "", variant = "default" }) {
+  if (variant === "d3") {
+    return (
+      <form
+        action={ACTION}
+        method="post"
+        target="_blank"
+        className={`signup ${className}`.trim()}
+      >
+        <input
+          type="email"
+          name="email"
+          placeholder="your@email.com"
+          required
+          aria-label="Email address"
+        />
+        <button type="submit">Subscribe</button>
+      </form>
+    );
+  }
+
   return (
     <form
-      action="https://haltblog.substack.com/api/v1/free?nojs=true"
+      action={ACTION}
       method="post"
       target="_blank"
       className={`flex flex-col sm:flex-row gap-2 ${className}`}
