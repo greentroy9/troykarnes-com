@@ -1,6 +1,36 @@
 import { NextResponse } from "next/server";
 import { db, todayInTz, hashString } from "@/lib/journal/db";
 
+// Map of saved prompt string -> last date it was answered, before `date`.
+// Excluding `date` itself keeps the pick stable after today's check-in is saved.
+async function promptHistory(supabase, date) {
+  const seen = new Map();
+  const PAGE = 1000; // Supabase's per-request row cap
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from("journal_entries")
+      .select("entry_date, prompt")
+      .not("prompt", "is", null)
+      .lt("entry_date", date)
+      .order("entry_date")
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (error) break;
+    for (const row of data) seen.set(row.prompt, row.entry_date);
+    if (data.length < PAGE) break;
+  }
+  return seen;
+}
+
+// A prompt never answered before, if any are left; otherwise the one answered
+// longest ago.
+function pickPrompt(prompts, seen, date) {
+  const lastSeen = (p) => seen.get(`${p.theme}: ${p.prompt}`);
+  const unseen = prompts.filter((p) => !lastSeen(p));
+  if (unseen.length) return unseen[hashString(date) % unseen.length];
+  return prompts.reduce((a, b) => (lastSeen(b) < lastSeen(a) ? b : a));
+}
+
 // GET /api/journal/today?date=YYYY-MM-DD
 // Returns yesterday's goal + sober count, today's prompt, and whether an
 // entry already exists for the given date.
@@ -38,7 +68,7 @@ export async function GET(request) {
 
   let prompt = null;
   if (prompts && prompts.length) {
-    prompt = prompts[hashString(date) % prompts.length];
+    prompt = pickPrompt(prompts, await promptHistory(supabase, date), date);
   }
 
   return NextResponse.json({
