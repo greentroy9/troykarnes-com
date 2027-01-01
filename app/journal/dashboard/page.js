@@ -10,6 +10,7 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
+import { avg, mealAvg, summarize } from "@/lib/journal/metrics";
 
 const WINDOWS = [14, 30, 60, 90, 360];
 
@@ -17,15 +18,6 @@ function daysAgo(n) {
   const d = new Date();
   d.setDate(d.getDate() - n);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
-const avg = (arr) => {
-  const v = arr.filter((x) => x != null && !Number.isNaN(x));
-  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
-};
-
-function mealAvg(e) {
-  return avg([e.breakfast_plan, e.lunch_plan, e.dinner_plan, e.snacks_plan]);
 }
 
 function fmt(n, digits = 1) {
@@ -87,20 +79,6 @@ export default function DashboardPage() {
       (e) => e.entry_date >= prevCutoff && e.entry_date < cutoff
     );
 
-    const stats = (list) => ({
-      weight: avg(list.map((e) => e.weight)),
-      workout: avg(list.map((e) => e.workout_minutes)),
-      sleep: avg(list.map((e) => e.sleep)),
-      mood: avg(list.map((e) => e.mood)),
-      eating: avg(list.map(mealAvg)),
-      goalRate:
-        list.filter((e) => e.goal_accomplished).length > 0
-          ? (100 *
-              list.filter((e) => e.goal_accomplished === "Yes").length) /
-            list.filter((e) => e.goal_accomplished).length
-          : null,
-    });
-
     // Rolling 14-day averages, computed over ALL entries (so the first days of
     // the window still have a trailing average), then trimmed to the window.
     const ms = (d) => new Date(`${d}T00:00:00`).getTime();
@@ -118,6 +96,7 @@ export default function DashboardPage() {
         weight: e.weight,
         mood: avg(slice.map((x) => x.mood)),
         sleep: avg(slice.map((x) => x.sleep)),
+        eating: avg(slice.map(mealAvg)),
         workout: avg(slice.map((x) => x.workout_minutes)),
       });
     }
@@ -138,7 +117,7 @@ export default function DashboardPage() {
       .map(([type, count]) => ({ type, count, perWeek: count / 4 }))
       .sort((a, b) => b.count - a.count);
 
-    return { cur: stats(cur), prev: stats(prev), series, mixData, count: cur.length };
+    return { cur: summarize(cur), prev: summarize(prev), series, mixData, count: cur.length };
   }, [all, win]);
 
   if (!view) {
@@ -227,7 +206,7 @@ export default function DashboardPage() {
         </ResponsiveContainer>
       </Chart>
 
-      <Chart title="Mood & Sleep, 14-day rolling average">
+      <Chart title="Mood, Sleep & Eating, 14-day rolling average">
         <ResponsiveContainer>
           <LineChart data={series} margin={{ top: 5, right: 5, left: -30, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#ede8d1" />
@@ -237,6 +216,7 @@ export default function DashboardPage() {
             <Legend iconType="plainline" wrapperStyle={{ fontSize: 11 }} />
             <Line type="monotone" dataKey="mood" name="Mood" stroke="#69995d" strokeWidth={2.5} dot={false} />
             <Line type="monotone" dataKey="sleep" name="Sleep" stroke="#b5b09a" strokeWidth={2.5} dot={false} />
+            <Line type="monotone" dataKey="eating" name="Eating" stroke="#dc602e" strokeWidth={2.5} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       </Chart>

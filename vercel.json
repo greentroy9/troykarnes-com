@@ -3,6 +3,8 @@
     { "path": "/api/journal/cron/daily", "schedule": "0 16 * * *" },
     { "path": "/api/journal/cron/daily", "schedule": "0 17 * * *" },
     { "path": "/api/journal/cron/email", "schedule": "0 17 * * *" },
-    { "path": "/api/journal/cron/email", "schedule": "0 18 * * *" }
+    { "path": "/api/journal/cron/email", "schedule": "0 18 * * *" },
+    { "path": "/api/journal/cron/weekly", "schedule": "0 15 * * 3" },
+    { "path": "/api/journal/cron/weekly", "schedule": "0 16 * * 3" }
   ]
 }

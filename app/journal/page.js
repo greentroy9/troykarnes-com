@@ -14,6 +14,7 @@ const WORKOUTS = [
   "Yoga",
   "Swim",
   "Sauna",
+  "Cold Plunge",
   "Walk",
   "None",
   "Other",
